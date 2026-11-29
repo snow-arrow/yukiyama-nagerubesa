@@ -361,6 +361,8 @@ table.sched tbody tr:last-child td,table.sched tbody tr:last-child th{border-bot
   background:var(--snow-2);border:1px solid var(--line);border-radius:16px;padding:28px;margin-top:16px;
 }
 @media (max-width:620px){.sign-block{grid-template-columns:1fr;padding:20px}}
+.sign-image{margin-top:16px;border-radius:16px;overflow:hidden;background:var(--snow-2);border:1px solid var(--line);padding:16px}
+.sign-image img{display:block;width:100%;max-width:720px;margin:0 auto;border-radius:10px;box-shadow:0 20px 40px -20px rgba(0,0,0,.35)}
 .sign{
   width:220px;max-width:100%;margin-inline:auto;aspect-ratio:3/4;
   background:#FFC43D;border-radius:10px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:7px;
@@ -806,15 +808,8 @@ footer .brand{font-family:var(--font-display);font-weight:900;color:var(--ink);f
         <div class="step"><div class="n num">07</div><h4>当日、ダンプが到着</h4><p>予約時間にダンプが到着。積込・運搬・処理まで一貫対応。1人作業の場合は、ダンプで雪捨てに向かう間、ホイールローダーを現地に置かせていただきます。立ち会い不要も相談可能です。</p></div>
       </div>
 
-      <div class="sign-block">
-        <div class="sign" aria-label="設置看板の見本">
-          <div class="top">ゆきやまなげたいbesa<small>4tダンプ 1杯 10,000円</small></div>
-          <div class="qr" id="qrbox" aria-hidden="true"></div>
-          <div class="foot">
-            <span class="zone-badge">A-03 新川と新川西</span>
-            <div style="margin-top:6px">読み取って予約</div>
-          </div>
-        </div>
+      <div class="sign-image">
+        <img src="sign-sample.jpg" alt="設置看板の見本：4tダンプ1杯1回 雪捨て1万円 Yukiyamanagetaibesa 地域番号付きQRコード" loading="lazy">
       </div>
     </div>
   </section>
