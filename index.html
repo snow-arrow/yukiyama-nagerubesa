@@ -509,7 +509,7 @@ footer .brand{font-family:var(--font-display);font-weight:900;color:var(--ink);f
         <span class="note">※ 往復・積込・運搬・処理まで込み(税込)</span>
       </div>
       <div class="hero-cta">
-        <a class="btn btn-primary btn-large" href="#booking">STORESで予約する →</a>
+        <a class="btn btn-primary btn-large" href="https://snow-arrow.stores.jp/reserve/yukiyama-nagerubesa" target="_blank" rel="noopener">STORESで予約する →</a>
         <a class="btn btn-ghost" href="#booking">LINE友だち追加</a>
       </div>
       <p style="margin-top:14px;font-size:13px;color:#9EB8D3">
@@ -889,11 +889,10 @@ footer .brand{font-family:var(--font-display);font-weight:900;color:var(--ink);f
         <div>
           <span class="stores-badge"><span class="pulse"></span>POWERED BY STORES 予約</span>
           <h3>ワンタップで、雪山サヨナラ。</h3>
-          <p>看板コード(例:A-03)に対応する地区の予約ページを開きます。<br>
-          ※ 予約ページは準備中。開設しましたら以下のボタンからアクセスいただけます。</p>
+          <p>看板コード(例:A-03)に対応する地区の予約ページを開きます。</p>
           <p class="cta-note">キャンセル・変更もSTORESマイページから可能です。</p>
         </div>
-        <a class="btn btn-primary btn-large" href="#" id="storesLink" aria-disabled="true">
+        <a class="btn btn-primary btn-large" href="https://snow-arrow.stores.jp/reserve/yukiyama-nagerubesa" id="storesLink" target="_blank" rel="noopener">
           STORESで予約する →
         </a>
       </div>
@@ -1045,22 +1044,6 @@ footer .brand{font-family:var(--font-display);font-weight:900;color:var(--ink);f
     });
   }
 
-  // STORES準備中ボタン
-  var storesBtn=document.getElementById('storesLink');
-  if(storesBtn){
-    storesBtn.addEventListener('click',function(e){
-      if(storesBtn.getAttribute('href')==='#'){
-        e.preventDefault();
-        var orig=storesBtn.textContent;
-        storesBtn.textContent='予約ページ準備中';
-        storesBtn.style.background='var(--mid)';
-        setTimeout(function(){
-          storesBtn.textContent='STORESで予約する →';
-          storesBtn.style.background='';
-        },2000);
-      }
-    });
-  }
 
   // QRフォールバック(市松模様)
   function drawFallback(){
