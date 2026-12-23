@@ -508,7 +508,7 @@ a[href^="tel:"]{white-space:nowrap}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .line-contact a{color:#06762A}}
 
 /* ===== スマホ専用 ===== */
-.m-nav,.m-bar{display:none}
+.m-nav,.m-bar,.hero-sign{display:none}
 @media (max-width:700px){
   html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:64px}
   body{margin:0;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px));overflow-wrap:anywhere}
@@ -525,6 +525,7 @@ a[href^="tel:"]{white-space:nowrap}
   .hero-eyebrow{letter-spacing:.04em}
   .hero h1{font-size:clamp(28px,8.8vw,56px);margin-top:16px;-webkit-text-stroke-width:2px;white-space:nowrap}
   .hero h1 .sub{font-size:13px;letter-spacing:.2em;margin-top:10px}
+  .hero-sign{display:block;width:100%;max-width:440px;margin-top:14px;border-radius:12px;box-shadow:0 12px 30px -12px rgba(0,0,0,.7)}
   .hero-lead{font-size:16px;margin-top:18px}
   .price-badge{display:grid;justify-content:start;margin-top:22px;padding:18px 20px}
   .price-badge .yen{font-size:clamp(50px,16vw,72px)}
@@ -638,6 +639,7 @@ a[href^="tel:"]{white-space:nowrap}
       <h1>
         ゆきやまなげたいbesa<span class="sub">YUKIYAMA&nbsp;NAGETAI&nbsp;BESA</span>
       </h1>
+      <img class="hero-sign" src="sign-sample.jpg" alt="看板：4tダンプ1杯1回 雪捨て1万円">
       <p class="hero-lead">
         玄関先に積み上がった雪、4トンダンプがまとめてお引き取り。<br>
         新琴似の雪捨て場から半径4km。近距離配送に絞って、ワンコイン感覚の低料金で実現しました。
