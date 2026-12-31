@@ -1162,7 +1162,7 @@ a[href^="tel:"]{white-space:nowrap}
             携帯 080-2102-7788 または 011-600-0375 へどうぞ。つながらない場合は メール（snow@arrow-life.net）までご連絡ください。
             折り返しご連絡します。</p>
         </details>
-        <details class="faq">
+        <details class="faq" id="holidayFaq">
           <summary>年末年始は休みですか?</summary>
           <p>12月31日〜1月3日はお休みです。1月4日から通常営業します。</p>
         </details>
@@ -1220,8 +1220,9 @@ a[href^="tel:"]{white-space:nowrap}
   function day(y,m,d){return Date.UTC(y,m-1,d)/864e5}
 
   // 年末年始のお知らせ: 1月4日になったら自動で消える
-  var hol=document.getElementById('holiday');
-  if(hol && today>=day(2027,1,4)) hol.hidden=true;
+  if(today>=day(2027,1,4)) ['holiday','holidayFaq'].forEach(function(id){
+    var el=document.getElementById(id); if(el) el.hidden=true;
+  });
 
   // 地区ごとの運行日: 2027/1/5 を1日目とする4日周期（STORESのカレンダーと同じ）
   // 周期や休業日を変えたら、BASE・OPEN・END を直す
