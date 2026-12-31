@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
-<meta name="description" content="札幌・石狩 エリア限定の雪搬出サービス。4tダンプ1杯 10,000円（往復・積込・運搬・処理まで込み・税込）。">
+<meta name="description" content="札幌・石狩 エリア限定の雪搬出サービス。4tダンプ1杯 10,000円（往復・積込・運搬・処理まで込み・税込）。電話・STORESで予約受付。">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>ゆきやまなげたいbesa</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -613,7 +613,7 @@ a[href^="tel:"]{white-space:nowrap}
 
   /* 画面下の固定ボタン */
   .m-bar{
-    display:grid;grid-template-columns:1fr 1fr 2fr;gap:8px;position:fixed;inset:auto 0 0 0;z-index:30;
+    display:grid;grid-template-columns:1.5fr .9fr 1.7fr;gap:8px;position:fixed;inset:auto 0 0 0;z-index:30;
     padding:8px max(12px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));
     background:var(--snow-2);border-top:1px solid var(--line);box-shadow:0 -6px 20px -10px rgba(0,0,0,.35);
   }
@@ -626,6 +626,42 @@ a[href^="tel:"]{white-space:nowrap}
   .m-bar .rsv{background:var(--accent);color:#fff;font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+
+/* ===== 料金・電話・運行日 ===== */
+.holiday{margin-top:20px;padding:12px 16px;border-radius:10px;background:#FFF5EE;color:#0E1F33;font-size:15px;line-height:1.6;max-width:620px}
+.holiday strong{display:block;color:#B9521E}
+.holiday[hidden]{display:none}
+.hero-offer{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px;align-items:stretch}
+.hero-offer .price-badge{margin-top:0}
+.hero-tel{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:18px 26px;border-radius:14px;background:#A8461A;color:#fff;text-decoration:none}
+.hero-tel:hover{background:#8F3A14}
+.hero-tel .t1{font-size:15px;font-weight:700}
+.hero-tel .t2{font-size:clamp(26px,4vw,34px);font-weight:900;line-height:1.2}
+.hero-tel .t3{font-size:14px}
+.hero-points{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;font-weight:700;font-size:16px}
+.hero-points li::before{content:"✓ ";color:#F4A378}
+.day-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.day-card{background:var(--snow-2);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.day-card h3{display:flex;align-items:center;gap:10px;font-size:19px}
+.days{list-style:none;margin:0;padding:0}
+.days li{padding:8px 0;border-bottom:1px solid var(--line);font-size:16px;display:flex;gap:14px}
+.days li b{min-width:6.2em}
+.day-btn{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:10px;border:1px solid var(--accent-deep);color:var(--accent-deep);font-weight:700;text-decoration:none}
+.notice-more{margin-top:12px;border-top:1px solid var(--line);padding-top:4px}
+.notice-more summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:15px}
+.notice-more p{font-size:14px;color:var(--mid)}
+.booking-tel{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;margin-top:20px;padding:26px 28px;border-radius:18px;background:var(--snow-2);border:2px solid var(--accent)}
+.booking-tel h3{font-size:24px;margin-bottom:6px}
+.booking-tel p{font-size:15px;color:var(--ink-2)}
+.booking-tel .sub{font-size:14px;margin-top:4px}
+@media (max-width:700px){
+  .hero-offer{flex-direction:column}
+  .hero-tel{text-align:center;align-items:center;padding:16px}
+  .hero-tel .t2{font-size:clamp(26px,9vw,36px)}
+  .hero-points{flex-direction:column;gap:6px}
+  .booking-tel{padding:20px 16px}
+  .m-bar a{font-size:14px!important}
+}
 </style>
 </head>
 <body>
@@ -639,24 +675,34 @@ a[href^="tel:"]{white-space:nowrap}
       <h1>
         ゆきやまなげたいbesa<span class="sub">YUKIYAMA&nbsp;NAGETAI&nbsp;BESA</span>
       </h1>
-      <img class="hero-sign" src="sign-sample.jpg" alt="看板：4tダンプ1杯1回 雪捨て1万円">
-      <p class="hero-lead">
-        玄関先に積み上がった雪、4トンダンプがまとめてお引き取り。<br>
-        新琴似の雪捨て場から半径4km。近距離配送に絞って、ワンコイン感覚の低料金で実現しました。
-      </p>
-      <div class="price-badge" role="group" aria-label="料金">
-        <span class="label">1回あたり</span>
-        <span class="yen num">10,000</span><span class="unit">円 / 4tダンプ 1杯</span>
-        <span class="note">※ 往復・積込・運搬・処理まで込み(税込)</span>
+      <p class="holiday" id="holiday"><strong>年末年始のお休み</strong>12月31日〜1月3日。1月4日から通常営業します。</p>
+      <div class="hero-offer">
+        <div class="price-badge" role="group" aria-label="料金">
+          <span class="label">1回あたり</span>
+          <span class="yen num">10,000</span><span class="unit">円 / 4tダンプ 1杯</span>
+          <span class="note">※ 往復・積込・運搬・処理まで込み(税込)</span>
+        </div>
+        <a class="hero-tel" href="tel:08021027788">
+          <span class="t1">お電話で予約・ご相談</span>
+          <span class="t2">080-2102-7788</span>
+          <span class="t3">受付 8:00〜20:00</span>
+        </a>
       </div>
+      <ul class="hero-points">
+        <li>雪山ひとつからOK</li>
+        <li>初めてでも大丈夫</li>
+        <li>作業前・作業後の写真をLINEでお送りします</li>
+      </ul>
       <div class="hero-cta">
         <a class="btn btn-primary btn-large" href="https://snow-arrow.stores.jp/reserve/yukiyama-nagerubesa" target="_blank" rel="noopener">STORESで予約する →</a>
         <a class="btn btn-ghost" href="#booking">LINE友だち追加</a>
       </div>
-      <p style="margin-top:14px;font-size:13px;color:#9EB8D3">
-        ご予約は <strong style="color:#fff">STORES予約</strong> で受付中。LINEは作業写真の共有・ご相談用です。<br>
-        <a href="#area" style="color:#F4A378">配達エリアを見る →</a>
+      <p class="hero-lead">
+        玄関先に積み上がった雪を、4トンダンプでまとめて運び出します。<br>
+        新琴似の雪捨て場から半径4kmに絞っているので、1杯1万円でお受けできます。
       </p>
+      <p style="margin-top:14px;font-size:14px"><a href="#area" style="color:#F4A378">対応エリアを見る →</a></p>
+      <img class="hero-sign" src="sign-sample.jpg" alt="看板：4tダンプ1杯1回 雪捨て1万円">
     </div>
   </section>
 
@@ -684,7 +730,7 @@ a[href^="tel:"]{white-space:nowrap}
     </div>
   </section>
 
-  <!-- ========================= 配達エリア ========================= -->
+  <!-- ========================= 対応エリア ========================= -->
   <section id="area">
     <div class="wrap">
       <div class="kicker">エリア</div>
@@ -696,7 +742,7 @@ a[href^="tel:"]{white-space:nowrap}
       <!-- 地図 + 凡例 -->
       <div class="map-block">
         <div class="map-wrap">
-          <svg class="area-map" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" aria-label="4地区の配達マップ" preserveAspectRatio="xMidYMid meet">
+          <svg class="area-map" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" aria-label="4地区の対応エリア地図" preserveAspectRatio="xMidYMid meet">
             <defs>
               <linearGradient id="mapBg" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stop-color="#F3F7FB"/><stop offset="100%" stop-color="#E4EEF6"/>
@@ -845,7 +891,17 @@ a[href^="tel:"]{white-space:nowrap}
 
       <!-- ご利用時の注意事項 -->
       <div class="area-notice warn" id="notice">
-        <h3><span class="icon warn">!</span>ご利用時の注意事項</h3>
+        <h3><span class="icon warn">!</span>作業の前に、これだけお願いします</h3>
+        <ul>
+          <li>当日は<strong>立ち会い</strong>、または<strong>事前のご指示</strong>（お電話など）をお願いします。どちらもない場合は作業を見合わせます。</li>
+          <li><strong>雪に埋まっている物</strong>（自転車・植木鉢など）と、<strong>ガス・水道などの設備の位置</strong>は、事前に教えてください。</li>
+          <li>作業中は、<strong>お子様・ペット</strong>を重機に近づけないでください。</li>
+          <li>建物・車・フェンスのまわりは、ぶつけないよう<strong>約30cm</strong>雪を残します。</li>
+          <li><strong>屋根の雪下ろし</strong>と、<strong>ダンプが公道から直接入れない場所</strong>の作業はできません。</li>
+        </ul>
+        <details class="notice-more">
+        <summary>くわしい注意事項（破損・遅れ・延期など）</summary>
+        <p>ご予約の前にお読みください。</p>
         <ul>
           <li>作業当日は、お客様の<strong>立ち会い</strong>をお願いします。立ち会いが難しい場合は、<strong>事前にお電話などでご指示</strong>いただければ対応します。いずれもない場合は作業を見合わせます。</li>
           <li>雪の中に埋もれた物品（自転車・植木鉢・屋外設備など）が作業中に破損した場合、当社では<strong>責任を負いかねます</strong>。事前の撤去、または位置のお知らせをお願いします。</li>
@@ -862,6 +918,7 @@ a[href^="tel:"]{white-space:nowrap}
           <li>1回の作業で搬出可能な雪の量は<strong>4tダンプ1杯分（約6立米）</strong>です。超過分は追加料金または次回対応となります。</li>
           <li>拠点：<strong>新琴似8横雪堆積場</strong>（札幌市北区新川807-1付近）。状況により変更する可能性があります。</li>
         </ul>
+        </details>
 
         <!-- LINE友だち登録のご案内 -->
         <div class="line-callout">
@@ -888,53 +945,33 @@ a[href^="tel:"]{white-space:nowrap}
   <section id="schedule">
     <div class="wrap">
       <div class="kicker">運行スケジュール</div>
-      <h2 class="h2">4地区を4日サイクルで巡回します。</h2>
-      <p class="lead">
-        1日は午前・昼・午後の3枠で運行。4地区(<span class="slot a">新川と新川西</span> <span class="slot b">新琴似</span> <span class="slot c">屯田</span> <span class="slot d">花川南と花川北</span>)を4日で一巡します。
-        <strong>各枠の予約は3件まで</strong>。
-      </p>
-
-      <div class="sched-wrap">
-        <table class="sched">
-          <thead>
-            <tr>
-              <th scope="col">　</th>
-              <th scope="col">午前<wbr>(8:00〜)</th>
-              <th scope="col">昼<wbr>(12:00〜)</th>
-              <th scope="col">午後<wbr>(16:00〜)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">サイクル 1日目</th>
-              <td><span class="slot a"><span>A 新川と<wbr>新川西</span></span></td>
-              <td><span class="slot b"><span>B 新琴似</span></span></td>
-              <td><span class="slot c"><span>C 屯田</span></span></td>
-            </tr>
-            <tr>
-              <th scope="row">サイクル 2日目</th>
-              <td><span class="slot d"><span>D 花川南と<wbr>花川北</span></span></td>
-              <td><span class="slot a"><span>A 新川と<wbr>新川西</span></span></td>
-              <td><span class="slot b"><span>B 新琴似</span></span></td>
-            </tr>
-            <tr>
-              <th scope="row">サイクル 3日目</th>
-              <td><span class="slot c"><span>C 屯田</span></span></td>
-              <td><span class="slot d"><span>D 花川南と<wbr>花川北</span></span></td>
-              <td><span class="slot a"><span>A 新川と<wbr>新川西</span></span></td>
-            </tr>
-            <tr>
-              <th scope="row">サイクル 4日目</th>
-              <td><span class="slot b"><span>B 新琴似</span></span></td>
-              <td><span class="slot c"><span>C 屯田</span></span></td>
-              <td><span class="slot d"><span>D 花川南と<wbr>花川北</span></span></td>
-            </tr>
-          </tbody>
-        </table>
+      <h2 class="h2">あなたの地区に行く日。</h2>
+      <p class="lead">これから予約できる、近い日程です。お住まいの地区を見てください。</p>
+      <div class="day-grid">
+        <div class="day-card a">
+          <h3><span class="zone-tag a">A</span>新川・新川西</h3>
+          <ul class="days" data-zone="a"><li>4日のうち3日うかがいます。日程は予約ページでご確認ください。</li></ul>
+          <a class="day-btn" href="https://snow-arrow.stores.jp/reserve/yukiyama-nagerubesa/4484575" target="_blank" rel="noopener">この地区を予約する →</a>
+        </div>
+        <div class="day-card b">
+          <h3><span class="zone-tag b">B</span>新琴似</h3>
+          <ul class="days" data-zone="b"><li>4日のうち3日うかがいます。日程は予約ページでご確認ください。</li></ul>
+          <a class="day-btn" href="https://snow-arrow.stores.jp/reserve/yukiyama-nagerubesa/2128422" target="_blank" rel="noopener">この地区を予約する →</a>
+        </div>
+        <div class="day-card c">
+          <h3><span class="zone-tag c">C</span>屯田</h3>
+          <ul class="days" data-zone="c"><li>4日のうち3日うかがいます。日程は予約ページでご確認ください。</li></ul>
+          <a class="day-btn" href="https://snow-arrow.stores.jp/reserve/yukiyama-nagerubesa/2364548" target="_blank" rel="noopener">この地区を予約する →</a>
+        </div>
+        <div class="day-card d">
+          <h3><span class="zone-tag d">D</span>花川南・花川北</h3>
+          <ul class="days" data-zone="d"><li>4日のうち3日うかがいます。日程は予約ページでご確認ください。</li></ul>
+          <a class="day-btn" href="https://snow-arrow.stores.jp/reserve/yukiyama-nagerubesa/4961294" target="_blank" rel="noopener">この地区を予約する →</a>
+        </div>
       </div>
       <p class="slot-note">
-        5日目は再び1日目のパターンに戻ります。 各地区は4日の間に3時間帯すべてを1回ずつカバー。
-        最新の空き状況と予約・お支払いは STORES予約ページでご確認ください。
+        午前 8:00〜12:00／昼 12:00〜16:00／午後 16:00〜20:00。各枠3件まで、ご予約は前日18:00までです。
+        天候などで変わることがあります。最新の空き状況は予約ページかお電話でご確認ください。
       </p>
     </div>
   </section>
@@ -943,15 +980,16 @@ a[href^="tel:"]{white-space:nowrap}
   <section id="how">
     <div class="wrap">
       <div class="kicker">ご利用の流れ</div>
-      <h2 class="h2">看板QRから、STORESで3分予約。</h2>
+      <h2 class="h2">お電話かSTORESで、かんたん予約。</h2>
       <div class="how-grid">
-        <div class="step"><div class="n num">01</div><h4>看板のQRを読み取る</h4><p>お近くに設置されたオレンジ色の看板のQRコードをスマホで読み取ります。</p></div>
-        <div class="step"><div class="n num">02</div><h4>STORES予約ページへ</h4><p>看板コードから該当地区のSTORES予約ページへ自動遷移します。</p></div>
-        <div class="step"><div class="n num">03</div><h4>日時選択・決済</h4><p>空き枠を選び、住所・連絡先を入力。クレジットカード等で事前決済まで完了。</p></div>
+        <div class="step"><div class="n num">01</div><h4>地区と日にちを選ぶ</h4><p><a href="#schedule">運行日</a>から、ご自分の地区の日にちを選びます。</p></div>
+        <div class="step"><div class="n num">02</div><h4>電話かSTORESで予約</h4><p>お電話は <a href="tel:08021027788">080-2102-7788</a>。STORESなら24時間いつでも申し込めます。看板のQRコードからも予約できます。</p></div>
+        <div class="step"><div class="n num">03</div><h4>住所とお支払い方法を決める</h4><p>STORESはカードで事前決済。お電話の場合は、後日請求書からのカード払いか、当日の現金払いを選べます。</p></div>
         <div class="step"><div class="n num">04</div><h4>作業指示・立ち会い確認</h4><p>LINE友だち登録、またはショートメールで、作業当日の細かなご指示（取ってほしい場所・よけてほしい場所など）と、当日の立ち会い有無をお伺いします。</p></div>
         <div class="step"><div class="n num">05</div><h4>前日夜に予想時間をご連絡</h4><p>前日の夜、翌日の作業の大まかな予想時間をLINEまたはショートメールでお知らせします。</p></div>
         <div class="step"><div class="n num">06</div><h4>当日作業おおよそ1時間前にご連絡</h4><p>作業開始のおよそ1時間前に、到着予定の最終ご連絡を差し上げます。</p></div>
         <div class="step"><div class="n num">07</div><h4>当日、ダンプが到着</h4><p>予約時間にダンプが到着。積込・運搬・処理まで一貫対応。1人作業の場合は、ダンプで雪捨てに向かう間、ホイールローダーを現地に置かせていただきます。立ち会いが難しい場合は、事前にお電話などでご指示いただければ対応します。</p></div>
+        <div class="step"><div class="n num">08</div><h4>作業前・作業後の写真をお届け</h4><p>LINEにお友だち登録いただいた方へ、作業前と作業後の写真をお送りします。</p></div>
       </div>
 
       <div class="sign-image">
@@ -989,30 +1027,29 @@ a[href^="tel:"]{white-space:nowrap}
   <section id="pricing">
     <div class="wrap">
       <div class="kicker">料金</div>
-      <h2 class="h2">予約方法で、料金が決まります。</h2>
+      <h2 class="h2">どの予約方法でも、1杯 10,000円。</h2>
       <p class="lead">
-        STORES予約（<strong>カード決済</strong>）が基本。
-        当日の現金のやり取りは原則なし。どうしてもという場合のみ、集金代行料で承ります。
+        お電話でもSTORESでも、カードでも現金でも、料金は同じです（税込）。
       </p>
 
       <div class="pricing-wrap">
         <div class="pricing-card recommended">
-          <div class="pricing-tag">おすすめ</div>
+          <div class="pricing-tag">24時間受付</div>
           <div class="pricing-title">STORES予約</div>
           <div class="pricing-desc">カード決済</div>
           <div class="pricing-price"><span class="yen num">10,000</span><span class="unit">円（税込）</span></div>
-          <div class="pricing-foot">当日のお支払い対応なし・作業時間に集中できます。</div>
+          <div class="pricing-foot">ご予約時にお支払いが済むので、当日のやり取りはありません。</div>
         </div>
         <div class="pricing-card">
-          <div class="pricing-title">お電話予約<br><small>＋STORES 後日請求書郵送・カード決済</small></div>
+          <div class="pricing-title">お電話予約<br><small>後日請求書・カード決済</small></div>
           <div class="pricing-desc"></div>
-          <div class="pricing-price"><span class="yen num">11,000</span><span class="unit">円（税込）</span></div>
+          <div class="pricing-price"><span class="yen num">10,000</span><span class="unit">円（税込）</span></div>
           <div class="pricing-foot">作業終了後に請求書を郵送し、カードにてお支払いいただきます。</div>
         </div>
         <div class="pricing-card">
-          <div class="pricing-title">お電話予約<br><small>＋当日 立ち会いの後に現金にて支払い</small></div>
+          <div class="pricing-title">お電話予約<br><small>当日・現金払い</small></div>
           <div class="pricing-desc"></div>
-          <div class="pricing-price"><span class="yen num">12,000</span><span class="unit">円（税込）</span></div>
+          <div class="pricing-price"><span class="yen num">10,000</span><span class="unit">円（税込）</span></div>
           <div class="pricing-foot">おつりの用意が難しいため、ぴったりでご用意ください。</div>
         </div>
       </div>
@@ -1023,20 +1060,28 @@ a[href^="tel:"]{white-space:nowrap}
   <section id="booking">
     <div class="wrap">
       <div class="kicker">ご予約・お支払い</div>
-      <h2 class="h2">ご予約は、STORES予約から。</h2>
+      <h2 class="h2">ご予約は、お電話かSTORESで。</h2>
       <p class="lead">
-        ご予約・お支払いは <strong>STORES予約</strong> から。
-        ご相談・お問い合わせは <strong>お電話</strong> で。
-        作業前・作業後の<strong>写真共有や作業指示は LINE</strong> でやりとりします。
+        お電話でのご予約も、STORESでのご予約も受け付けています。料金は同じ10,000円です。
       </p>
 
-      <!-- STORES予約（メイン） -->
+      <!-- 電話予約 -->
+      <div class="booking-tel">
+        <div>
+          <h3>お電話で予約</h3>
+          <p>「地区・住所・雪の場所」を教えてください。エリア外や料金のご相談もどうぞ。</p>
+          <p class="sub">受付 8:00〜20:00　固定電話 <a href="tel:0116000375">011-600-0375</a></p>
+        </div>
+        <a class="btn btn-primary btn-large" href="tel:08021027788">080-2102-7788</a>
+      </div>
+
+      <!-- STORES予約 -->
       <div class="booking-cta" style="margin-top:20px">
         <div>
           <span class="stores-badge"><span class="pulse"></span>POWERED BY STORES 予約</span>
           <h3>ワンタップで、雪山サヨナラ。</h3>
-          <p>看板コード(例:A-03)に対応する地区の予約ページを開きます。</p>
-          <p class="cta-note">キャンセル・変更もSTORESマイページから可能です。</p>
+          <p>お住まいの地区を選んで、日にちを決めるだけ。24時間受け付けています。</p>
+          <p class="cta-note">キャンセルは前日18:00まで。日にちを変えたい時は、キャンセルしてから取り直してください。</p>
         </div>
         <a class="btn btn-primary btn-large" href="https://snow-arrow.stores.jp/reserve/yukiyama-nagerubesa" id="storesLink" target="_blank" rel="noopener">
           STORESで予約する →
@@ -1048,10 +1093,10 @@ a[href^="tel:"]{white-space:nowrap}
         <div class="booking-line-main">
           <div class="line-badge">LINE</div>
           <div class="booking-line-text">
-            <h3>LINEは作業指示・写真共有用。</h3>
-            <p>LINE公式アカウントにお友だち登録いただくと、<strong>作業前・作業後の写真</strong>をお送りします。
+            <h3>作業前と作業後の写真をお送りします。</h3>
+            <p>LINE公式アカウントにお友だち登録いただくと、<strong>作業前・作業後の写真</strong>が届きます。離れて暮らすご家族の家でも、仕上がりを確認できます。
               「ここの雪から取ってください」「この辺りはよけて」といった<strong>作業当日のご指示</strong>も、LINEのトークで承ります。</p>
-            <p class="cta-note">※ ご予約はSTORES予約、ご相談はお電話からお願いします。</p>
+            <p class="cta-note">※ ご予約は、お電話かSTORESからお願いします。</p>
             <a class="line-add-btn" href="https://line.me/ti/p/KUcYnU73vr" target="_blank" rel="noopener">LINE友だち追加</a>
           </div>
         </div>
@@ -1061,18 +1106,6 @@ a[href^="tel:"]{white-space:nowrap}
           </a>
           <figcaption>スマホで読み取り</figcaption>
         </figure>
-      </div>
-
-      <!-- 電話（ご相談用） -->
-      <div class="phone-fallback">
-        <span class="phone-fallback-ico">☎</span>
-        <div class="phone-fallback-text">
-          <strong>お電話はご相談用</strong>です。エリア外や料金のお見積り、その他ご不明点はお気軽にどうぞ。
-          <span class="phone-fallback-nums">
-            <a href="tel:0116000375">011-600-0375</a>　／　携帯 <a href="tel:08021027788">080-2102-7788</a>　（8:00〜20:00）
-          </span>
-          <span class="phone-fallback-note">※ ご予約の基本はSTORES予約です。お電話でもご予約可能ですが、当日現金払いの場合は集金代行料 +¥2,000 を頂戴します。</span>
-        </div>
       </div>
     </div>
   </section>
@@ -1096,7 +1129,7 @@ a[href^="tel:"]{white-space:nowrap}
         <details class="faq">
           <summary>1回で運びきれない時は?</summary>
           <p>1回=4tダンプ1杯=10,000円です。雪山の大きさによっては2杯・3杯と複数予約いただく形になります。
-            目安はSTORESの備考欄でお知らせください、事前にご相談可能です。</p>
+            目安が分からない時は、お電話でご相談ください。</p>
         </details>
         <details class="faq">
           <summary>積込みは自分でやるのですか?</summary>
@@ -1110,27 +1143,32 @@ a[href^="tel:"]{white-space:nowrap}
         </details>
         <details class="faq">
           <summary>自分の地区の運行日はいつ?</summary>
-          <p>4地区を4日サイクルで回っています。詳細は「運行スケジュール」の表をご覧ください。
-            各地区は4日間に午前・昼・午後それぞれ1回ずつ巡回します。</p>
+          <p>「<a href="#schedule">運行日</a>」に、地区ごとの近い日程を載せています。
+            どの地区にも、4日のうち3日、午前・昼・午後に1回ずつうかがいます。</p>
         </details>
         <details class="faq">
           <summary>支払い方法は?</summary>
-          <p><strong>STORES予約でのカード決済</strong>を基本としています（10,000円・税込）。<br>
-            お電話予約の場合は、<strong>後日請求書郵送でのカード決済（11,000円・税込）</strong>、または<strong>当日立ち会い後の現金支払い（12,000円・税込）</strong>からお選びいただけます。</p>
+          <p>どの方法でも<strong>10,000円（税込）</strong>です。<br>
+            STORES予約はカードで事前決済。お電話のご予約は、<strong>後日請求書でのカード決済</strong>か<strong>当日の現金払い</strong>をお選びいただけます。</p>
         </details>
         <details class="faq">
           <summary>スマホがなくても予約できますか?</summary>
-          <p>お電話でご予約いただけます。お支払いは、<strong>後日請求書郵送でのカード決済（11,000円）</strong>、または<strong>当日立ち会い後の現金支払い（12,000円）</strong>からお選びいただけます。</p>
+          <p>はい、お電話（080-2102-7788）でご予約いただけます。料金は同じ<strong>10,000円（税込）</strong>です。
+            お支払いは、後日請求書でのカード決済か、当日の現金払いをお選びいただけます。</p>
         </details>
         <details class="faq">
           <summary>電話予約の受付時間は?</summary>
           <p><strong>8:00〜20:00</strong> でお受けしています。
-            つながらない場合は携帯（080-2102-7788）または メール（snow@arrow-life.net）までご連絡ください。
+            携帯 080-2102-7788 または 011-600-0375 へどうぞ。つながらない場合は メール（snow@arrow-life.net）までご連絡ください。
             折り返しご連絡します。</p>
         </details>
         <details class="faq">
+          <summary>年末年始は休みですか?</summary>
+          <p>12月31日〜1月3日はお休みです。1月4日から通常営業します。</p>
+        </details>
+        <details class="faq">
           <summary>キャンセルしたい時は?</summary>
-          <p>前日までのご連絡でキャンセル料は無料です。STORESマイページから手続きいただけます。
+          <p>前日18:00までのご連絡でキャンセル料は無料です。STORESでご予約の方はマイページから、お電話でご予約の方はお電話でお願いします。
             当日キャンセルは満額ご請求となる場合がありますのでご注意ください。</p>
         </details>
       </div>
@@ -1159,7 +1197,7 @@ a[href^="tel:"]{white-space:nowrap}
 
 <!-- スマホ用 固定ボタン -->
 <nav class="m-bar" aria-label="予約・お問い合わせ">
-  <a class="tel" href="tel:0116000375">電話相談</a>
+  <a class="tel" href="tel:08021027788">電話で予約</a>
   <a class="line" href="https://line.me/ti/p/KUcYnU73vr" target="_blank" rel="noopener">LINE</a>
   <a class="rsv" href="https://snow-arrow.stores.jp/reserve/yukiyama-nagerubesa" target="_blank" rel="noopener">STORESで予約</a>
 </nav>
@@ -1176,6 +1214,30 @@ a[href^="tel:"]{white-space:nowrap}
       r.setAttribute('data-theme', dark? 'light' : 'dark');
     });
   }
+
+  // 日本時間の「今日」（日数）と時刻
+  var jst=new Date(Date.now()+9*3600e3), today=Math.floor(jst/864e5), hour=jst.getUTCHours();
+  function day(y,m,d){return Date.UTC(y,m-1,d)/864e5}
+
+  // 年末年始のお知らせ: 1月4日になったら自動で消える
+  var hol=document.getElementById('holiday');
+  if(hol && today>=day(2027,1,4)) hol.hidden=true;
+
+  // 地区ごとの運行日: 2027/1/5 を1日目とする4日周期（STORESのカレンダーと同じ）
+  // 周期や休業日を変えたら、BASE・OPEN・END を直す
+  var BASE=day(2027,1,5), OPEN=day(2027,1,4), END=day(2027,3,31);
+  var T=['午前 8:00〜','昼 12:00〜','午後 16:00〜'], W='日月火水木金土';
+  var PLAN={a:[0,1,2,-1],b:[1,2,-1,0],c:[2,-1,0,1],d:[-1,0,1,2]};
+  document.querySelectorAll('.days').forEach(function(ul){
+    var plan=PLAN[ul.dataset.zone], out='', n=0;
+    // 予約は前日18:00まで
+    for(var d=Math.max(OPEN,today+(hour>=18?2:1)); d<=END && n<3; d++){
+      var t=plan[(((d-BASE)%4)+4)%4]; if(t<0) continue;
+      var x=new Date(d*864e5);
+      out+='<li><b>'+(x.getUTCMonth()+1)+'月'+x.getUTCDate()+'日('+W[x.getUTCDay()]+')</b>'+T[t]+'</li>'; n++;
+    }
+    if(n) ul.innerHTML=out;
+  });
 
   // メールコピー
   var copyBtn=document.getElementById('copyBtn');
